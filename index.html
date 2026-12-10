@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHICKEN RUSH - EXTREME</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #090a0d;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 18px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #34343a;
+    padding-bottom: 25px;
+    margin-bottom: 28px;
+    gap: 10px;
+}
+
+.logo {
+    font-size: clamp(21px, 5vw, 38px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span { color: #f4b83e; }
+
+.edition {
+    color: #aaa;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-top: 8px;
+    text-align: right;
+}
+
+.online {
+    color: #e7b34e;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: linear-gradient(145deg,#1c1d23,#101115);
+    border: 1px solid #393940;
+    border-radius: 20px;
+    padding: 24px 5px;
+    text-align: center;
+}
+
+.stat small {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.stat strong {
+    display: block;
+    color: #f6bd4d;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+button {
+    border: 1px solid #44434b;
+    background: #202127;
+    color: #f4c568;
+    border-radius: 15px;
+    padding: 17px 5px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active { transform: scale(.97); }
+
+button:disabled {
+    opacity: .4;
+}
+
+.game-box {
+    position: relative;
+    border: 1px solid #8c6b32;
+    border-radius: 25px;
+    overflow: hidden;
+    background: #080a10;
+    width: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: manipulation;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,7,12,.86);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay-content h1 {
+    color: #f5bd50;
+    font-size: clamp(30px, 7vw, 58px);
+    letter-spacing: 2px;
+    margin: 0 0 25px;
+}
+
+.overlay-content p {
+    color: #ccc;
+    line-height: 2;
+    font-size: 16px;
+}
+
+#start {
+    background: linear-gradient(110deg,#ffd36a,#e99b20);
+    color: #17120a;
+    border: none;
+    font-size: 21px;
+    padding: 20px 45px;
+    margin-top: 10px;
+    min-width: 220px;
+}
+
+.hidden { display: none !important; }
+
+.instructions {
+    color: #888;
+    text-align: center;
+    margin: 30px 0;
+    line-height: 1.8;
+}
+
+footer {
+    border-top: 1px solid #303036;
+    padding-top: 25px;
+    color: #888;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.developer {
+    color: #eab64d;
+    font-size: 19px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-top: 45px;
+}
+
+@media(max-width:420px) {
+    body { padding: 12px; }
+    .stat { padding: 18px 3px; }
+    .stat strong { font-size: 24px; }
+    button { font-size: 12px; }
+    .online { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="online">● GAME ONLINE</div>
+    <div>
+        <div class="logo">CHICKEN <span>RUSH</span></div>
+        <div class="edition">EXTREME EDITION / 2026</div>
+    </div>
+</header>
+
+<section class="dashboard">
+    <div class="stat">
+        <small>COINS</small>
+        <strong id="coins">0</strong>
+    </div>
+    <div class="stat">
+        <small>BEST</small>
+        <strong id="best">0000</strong>
+    </div>
+    <div class="stat">
+        <small>SCORE</small>
+        <strong id="score">0000</strong>
+    </div>
+</section>
+
+<section class="controls">
+    <button id="sound">♫ SOUND ON</button>
+    <button id="restart">RESTART ↻</button>
+    <button id="pause" disabled>Ⅱ PAUSE</button>
+</section>
+
+<div class="game-box">
+    <canvas id="game" width="900" height="500"></canvas>
+
+    <div class="overlay" id="overlay">
+        <div class="overlay-content">
+            <h1 id="message">CHICKEN RUSH</h1>
+            <p id="description">
+                تحدَّ الطريق واجمع العملات الذهبية.<br>
+                هل تستطيع تحطيم الرقم القياسي؟
+            </p>
+            <button id="start">START GAME</button>
+        </div>
+    </div>
+</div>
+
+<div class="instructions">
+    المس الشاشة للقفز · اجمع العملات · تجنب الحواجز
+</div>
+
+<footer>
+    <div>CHICKEN RUSH © 2026</div>
+    <div class="developer">DEVELOPED BY KHALED GAZA</div>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
